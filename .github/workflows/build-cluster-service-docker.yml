@@ -8,6 +8,11 @@ on:
       - 'services/clustering/**'
       - '.github/workflows/build-cluster-service-docker.yml'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Image tag to publish (e.g. v1.0.2)'
+        required: false
+        default: 'latest'
 
 permissions:
   contents: read
@@ -44,6 +49,7 @@ jobs:
           tags: |
             ${{ env.REGISTRY_IMAGE }}:latest
             ${{ env.REGISTRY_IMAGE }}:${{ github.sha }}
+            ${{ env.REGISTRY_IMAGE }}:${{ inputs.tag || 'latest' }}
           provenance: false
           sbom: false
 
