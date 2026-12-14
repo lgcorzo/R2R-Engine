@@ -9,18 +9,15 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 env:
-  DOCKER_IMAGE: lgcorzo/r2r
+  DOCKER_IMAGE: ghcr.io/lgcorzo/r2r
 
 jobs:
   publish:
-    name: Publish to Docker Hub
-    environment: production
+    name: Publish to GHCR
     runs-on: ubuntu-latest
-    env:
-      DOCKER_USER: ${{ secrets.DOCKER_HUB_USERNAME }}
-      DOCKER_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
@@ -28,12 +25,12 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Log in to Docker Hub
-        if: ${{ env.DOCKER_USER != '' && env.DOCKER_TOKEN != '' }}
+      - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKER_HUB_USERNAME }}
-          password: ${{ secrets.DOCKER_HUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Extract metadata (tags, labels) for Docker
         id: meta
