@@ -1,25 +1,43 @@
 FROM python:3.12-slim AS builder
 
-# Install system dependencies
+# Install build-only system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc g++ musl-dev curl libffi-dev \
     && apt-get clean && rm -rf /var/lib/apt/lists/* \
     && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
-RUN pip install --no-cache-dir poetry
-
 # Add Rust to PATH
 ENV PATH="/root/.cargo/bin:${PATH}"
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
+
+# Install graspologic and other dependencies into an isolated venv
+RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" \
+    && pip install --no-cache-dir fastapi uvicorn networkx "graspologic[leiden]" future pydantic==2.8.2
+
+FROM python:3.12-slim AS runtime
+
+# Apply available OS security updates and install only required runtime libs
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    UNBUFFERED=1 \
+    NUMBA_CACHE_DIR=/tmp/numba_cache \
+    MPLCONFIGDIR=/tmp/matplotlib \
+    PATH="/opt/venv/bin:${PATH}"
+
+RUN groupadd --gid 1000 appuser \
+    && useradd --uid 1000 --gid 1000 --no-create-home --shell /usr/sbin/nologin appuser
 
 WORKDIR /app
 
-# Install graspologic and other dependencies
-RUN pip install --no-cache-dir fastapi uvicorn networkx "graspologic[leiden]" future pydantic==2.8.2
-
+COPY --from=builder /opt/venv /opt/venv
 COPY main.py .
+
+USER 1000:1000
 
 EXPOSE 7276
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7276"]
