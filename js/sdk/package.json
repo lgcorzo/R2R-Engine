@@ -37,7 +37,7 @@
     "uuid": "^11.1.1"
   },
   "devDependencies": {
-    "@rrweb/record": "2.0.0-alpha.17",
+    "@rrweb/record": "2.4.2",
     "@types/jest": "^30.0.0",
     "@types/node": "^20.17.9",
     "@types/uuid": "^10.0.0",
