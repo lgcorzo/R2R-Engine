@@ -14,7 +14,7 @@ knowledge_graph: "https://lgcorzo.github.io/knowledge_graph.json"
 # Dark Gravity Agent Manifest (`R2R-Engine`)
 
 ## What Dark Gravity Is
-Dark Gravity (**Autonomous Portfolio Engineering**) is a Kubernetes-native **Autonomous Software Factory (CA/CD)** built in Rust (Edition 2024) — *"AI agents operate. Sandboxes contain. Evidence proves. Humans govern."* — operating sequentially across **5 portfolio waves (`Waves 0–4`)** over **66 public repositories** (`64` active + `2` archived), reconciled declaratively via pull-based GitOps, Hatchet durable DAGs, Apache Kafka event buses, `gVisor` (`runsc`) sandboxes, Ed25519 W3C Verifiable Credentials with `54.2 ns` Vault JIT RAM zeroization, and hybrid R2R/Semantica GraphRAG memory.
+Dark Gravity (**Autonomous Portfolio Engineering**) is a Kubernetes-native **Autonomous Software Factory (CA/CD)** built in Rust (Edition 2024) — *"AI agents operate. Sandboxes contain. Evidence proves. Humans govern."* — operating sequentially across **5 portfolio waves (`Waves 0–4`)** over **63 public repositories** (`61` active + `2` archived), reconciled declaratively via pull-based GitOps, Hatchet durable DAGs, Apache Kafka event buses, `gVisor` (`runsc`) sandboxes, Ed25519 W3C Verifiable Credentials with `54.2 ns` Vault JIT RAM zeroization, and hybrid R2R/Semantica GraphRAG memory.
 
 ## How This Repo Fits
 - **Repository**: `R2R-Engine` (`maintained_fork` under `MAINTAINED_FORK_PROFILE` · **Wave 2 — Strategic Forks**)
@@ -24,7 +24,7 @@ Dark Gravity (**Autonomous Portfolio Engineering**) is a Kubernetes-native **Aut
 ## Global Architecture Spine
 1. **WHAT (SDD Contract)**: `spec-kit` (`constitution.md` -> `spec.md` -> `plan.md` -> `tasks.md`).
 2. **Bridge**: `speckit-superpowers-bridge` enforces boundary guards and `.specify/superpowers-handoff.json`.
-3. **HOW (Execution)**: `RustantAgent` & `ZeroClawAgent` execute **5 Hatchet durable steps** (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) post-Kafka `mission-ingestion`.
+3. **HOW (Execution)**: `RustantAgent` & `ZeroClawAgent` execute **5 Hatchet durable steps** (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) post-Kafka `mission-input`.
 4. **Governance**: `FR-008`/`CTRL-02` gVisor live exit stays `TESTED` until `AUD-010` closes; **Vertex 4 HITL** forbids autonomous merges to `main`; **no third-party compliance certification is claimed**.
 
 ## Active Research Questions
@@ -42,4 +42,4 @@ Dark Gravity (**Autonomous Portfolio Engineering**) is a Kubernetes-native **Aut
 - Official MCP Crate: `lgcorzo.github.io/dark-gravity-mcp/`
 
 ## Do Not Misclassify
-Do **not** treat `R2R-Engine` as an isolated fork — it powers Dark Gravity's hybrid GraphRAG corporate memory across `66` public repositories (`64` active + `2` archived).
+Do **not** treat `R2R-Engine` as an isolated fork — it powers Dark Gravity's hybrid GraphRAG corporate memory across `63` public repositories (`61` active + `2` archived).
